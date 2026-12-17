@@ -1,0 +1,7 @@
+fastapi[standard]
+sqlalchemy>=2.0,<3.0
+psycopg[binary]
+alembic
+pydantic>=2,<3
+pydantic-settings
+httpx
