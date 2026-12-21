@@ -7,6 +7,13 @@ from alembic import context
 from app.core.config import settings
 from app.core.database import Base
 
+from app.modules.zones.model import Zone
+from app.modules.clients.model import ClientExpediteur
+from app.modules.destinataires.model import Destinataire
+from app.modules.livreurs.model import Livreur
+from app.modules.colis.model import Colis
+from app.modules.historique.model import HistoriqueLivraison
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
