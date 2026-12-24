@@ -1,15 +1,19 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr
 
 
 class ClientBase(BaseModel):
     nom: str
     prenom: str
-    email: str
+    email: EmailStr
     telephone: str
     adresse: str
 
 
 class ClientCreate(ClientBase):
+    pass
+
+
+class ClientUpdate(ClientBase):
     pass
 
 

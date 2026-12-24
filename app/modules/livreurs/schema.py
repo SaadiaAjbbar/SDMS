@@ -13,6 +13,10 @@ class LivreurCreate(LivreurBase):
     pass
 
 
+class LivreurUpdate(LivreurBase):
+    pass
+
+
 class LivreurResponse(LivreurBase):
     id: int
 

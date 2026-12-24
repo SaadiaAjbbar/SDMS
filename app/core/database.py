@@ -1,22 +1,30 @@
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-from app.core.config import settings
+from app.core.config import get_settings
+
+settings = get_settings()
 
 
-# Base class for all database models
 class Base(DeclarativeBase):
     pass
 
 
-# Create database engine
+DATABASE_URL = URL.create(
+    drivername=settings.DB_DRIVER,
+    username=settings.DB_USER,
+    password=settings.DB_PASSWORD,
+    host=settings.DB_HOST,
+    port=settings.DB_PORT,
+    database=settings.DB_NAME
+)
+
 engine = create_engine(
-    settings.DATABASE_URL,
+    DATABASE_URL,
     echo=True
 )
 
-
-# Create database sessions
 SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,

@@ -106,5 +106,6 @@ class Colis(Base):
 
     historiques = relationship(
         "HistoriqueLivraison",
-        back_populates="colis"
+        back_populates="colis",
+        passive_deletes=True
     )

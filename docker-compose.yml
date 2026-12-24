@@ -15,7 +15,12 @@ services:
       - .env
 
     environment:
-      DATABASE_URL: postgresql+psycopg://sdms_user:sdms_password@postgres:5432/sdms_db
+      DB_DRIVER: postgresql+psycopg
+      DB_USER: sdms_user
+      DB_PASSWORD: sdms_password
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: sdms_db
 
     depends_on:
       postgres:

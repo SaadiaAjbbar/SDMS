@@ -1,12 +1,23 @@
 from fastapi import FastAPI
 from sqlalchemy import text
+from app.modules.zones.router import router as zone_router
+from app.modules.clients.router import router as client_router
+from app.modules.destinataires.router import router as destinataire_router
+from app.modules.livreurs.router import router as livreur_router
+# Charger tous SQLAlchemy models
+import app.models
 
 from app.core.database import engine
 
-app = FastAPI(
-    title="Smart Delivery Management System"
-)
+from app.modules.zones.router import router as zone_router
+from app.modules.colis.router import router as colis_router
+from app.modules.historique.router import router as historique_router
 
+app = FastAPI(
+    title="Smart Delivery Management System",
+    description="API for managing deliveries and parcels",
+    version="1.0.0"
+)
 
 @app.get("/")
 def home():
@@ -25,3 +36,12 @@ def check_database():
         "message": "Database connected successfully",
         "result": result.scalar()
     }
+
+
+# Zones routes
+app.include_router(zone_router)
+app.include_router(client_router)
+app.include_router(destinataire_router)
+app.include_router(livreur_router)
+app.include_router(colis_router)
+app.include_router(historique_router)

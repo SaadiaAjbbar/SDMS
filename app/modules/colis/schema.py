@@ -25,6 +25,10 @@ class ColisUpdateStatut(BaseModel):
     commentaire: str | None = None
 
 
+class ColisAssignLivreur(BaseModel):
+    id_livreur: int
+
+
 class ColisResponse(ColisBase):
     id: int
     statut: StatutColis
