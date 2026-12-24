@@ -38,3 +38,36 @@ class ColisRepository:
 
     def rollback(self) -> None:
         self.session.rollback()
+
+    def get_paginated(
+        self,
+        page: int,
+        size: int,
+        sort_by: str = "id",
+        order: str = "asc"
+    ):
+        allowed_fields = {
+            "id": Colis.id,
+            "poids": Colis.poids,
+            "date_creation": Colis.date_creation,
+            "priorite": Colis.priorite
+        }
+
+        if sort_by not in allowed_fields:
+            raise ValueError("Invalid sort field")
+
+        if order not in ["asc", "desc"]:
+            raise ValueError("Invalid sort order")
+
+        column = allowed_fields[sort_by]
+
+        query = self.session.query(Colis)
+
+        if order == "desc":
+            query = query.order_by(column.desc())
+        else:
+            query = query.order_by(column.asc())
+
+        from app.core.pagination import paginate_query
+
+        return paginate_query(query, page, size)

@@ -10,7 +10,9 @@ from app.modules.zones.schema import (
     ZoneUpdate,
     ZoneResponse
 )
+import logging
 
+logger = logging.getLogger(__name__)
 
 class ZoneNotFoundError(Exception):
     pass

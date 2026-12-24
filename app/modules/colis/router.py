@@ -14,7 +14,8 @@ from app.modules.colis.service import (
 )
 
 from app.core.dependencies import get_colis_service
-
+from fastapi import Query
+from app.core.pagination import PaginatedResponse
 
 router = APIRouter(
     prefix="/colis",
@@ -110,3 +111,20 @@ def delete_colis(
 
     except ColisNotFoundError:
         raise HTTPException(404, "Colis not found")
+@router.get("/pagination")
+def get_paginated_colis(
+    page: int = Query(default=1, ge=1),
+    size: int = Query(default=10, ge=1, le=100),
+    sort_by: str = Query(default="id"),
+    order: str = Query(default="asc"),
+    service: ServiceColis = Depends(get_colis_service)
+):
+    try:
+        return service.get_paginated(
+            page,
+            size,
+            sort_by,
+            order
+        )
+    except ValueError as error:
+        raise HTTPException(400, str(error))

@@ -37,7 +37,9 @@ def check_database():
         "result": result.scalar()
     }
 
+from app.core.logging_config import setup_logging
 
+setup_logging()
 # Zones routes
 app.include_router(zone_router)
 app.include_router(client_router)

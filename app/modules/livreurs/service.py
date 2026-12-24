@@ -4,7 +4,9 @@ from app.modules.livreurs._mapper import (
     livreur_create_to_model,
     livreur_model_to_response
 )
+import logging
 
+logger = logging.getLogger(__name__)
 
 class LivreurNotFoundError(Exception):
     pass
@@ -20,6 +22,10 @@ class ServiceLivreur:
             livreur = livreur_create_to_model(data)
             self.repository.add(livreur)
             self.repository.commit()
+            logger.info(
+                "Livreur %s created successfully",
+                livreur.id
+            )
             return livreur_model_to_response(livreur)
         except Exception:
             self.repository.rollback()

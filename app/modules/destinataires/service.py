@@ -7,7 +7,9 @@ from app.modules.destinataires._mapper import (
     destinataire_create_to_model,
     destinataire_model_to_response
 )
+import logging
 
+logger = logging.getLogger(__name__)
 
 class DestinataireNotFoundError(Exception):
     pass
@@ -23,6 +25,10 @@ class ServiceDestinataire:
             destinataire = destinataire_create_to_model(data)
             self.repository.add(destinataire)
             self.repository.commit()
+            logger.info(
+                "Destinataire %s created successfully",
+                destinataire.id
+            )
             return destinataire_model_to_response(destinataire)
         except Exception:
             self.repository.rollback()

@@ -4,7 +4,9 @@ from app.modules.clients._mapper import (
     client_create_to_model,
     client_model_to_response
 )
+import logging
 
+logger = logging.getLogger(__name__)
 
 class ClientNotFoundError(Exception):
     pass
@@ -20,6 +22,10 @@ class ServiceClient:
             client = client_create_to_model(data)
             self.repository.add(client)
             self.repository.commit()
+            logger.info(
+                "Client %s created successfully",
+                client.id
+            )
             return client_model_to_response(client)
         except Exception:
             self.repository.rollback()
@@ -52,6 +58,10 @@ class ServiceClient:
 
             self.repository.update(client)
             self.repository.commit()
+            logger.info(
+                "Client %s updated successfully",
+                client.id
+            )
 
             return client_model_to_response(client)
 
@@ -68,6 +78,10 @@ class ServiceClient:
         try:
             self.repository.delete(client)
             self.repository.commit()
+            logger.info(
+                "Client %s deleted successfully",
+                client_id
+            )
         except Exception:
             self.repository.rollback()
             raise
